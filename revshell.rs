@@ -1,4 +1,3 @@
-#![windows_subsystem = "windows"]
 use std::io::{self, Read, Write};
 use std::net::TcpListener;
 use std::thread;
